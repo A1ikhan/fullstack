@@ -25,7 +25,7 @@ SECRET_KEY = "django-insecure-2%olf(r!5j$1awn05jdk)6v^#3q2h#6czv$)yo1-jq3yfb^-)=
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -39,11 +39,19 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "drf_spectacular",
+    'rest_framework.authtoken',
     "albums",
+    "users"
 ]
 REST_FRAMEWORK = {
     # подключаем spectacular как генератор схемы
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.TokenAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.AllowAny",
+    ]
 }
 SPECTACULAR_SETTINGS = {
     "TITLE": "Albums Catalog API",
